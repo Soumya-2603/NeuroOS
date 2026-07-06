@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Coding Quiz App</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f0f0f0;
+		}
+		
+		.quiz-container {
+			width: 80%;
+			margin: 40px auto;
+			padding: 20px;
+			border: 1px solid #ddd;
+			border-radius: 10px;
+			box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+		}
+		
+		.question {
+			margin-bottom: 20px;
+		}
+		
+		.question h2 {
+			font-weight: bold;
+			color: #337ab7;
+		}
+		
+		.question p {
+			margin-top: 10px;
+		}
+		
+		.answer-container {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			margin-bottom: 20px;
+		}
+		
+		.answer {
+			background-color: #fff;
+			padding: 15px;
+			border: 1px solid #ddd;
+			border-radius: 10px;
+			margin: 5px;
+			cursor: pointer;
+		}
+		
+		.answer:hover {
+			background-color: #f2f2f2;
+		}
+		
+		.answer.selected {
+			background-color: #337ab7;
+			color: #fff;
+		}
+		
+		.answer.selected:hover {
+			background-color: #337ab7;
+			color: #fff;
+		}
+		
+		.result-container {
+			display: none;
+		}
+		
+		.result-container.show {
+			display: block;
+			margin-top: 20px;
+		}
+		
+		.result-message {
+			font-weight: bold;
+			color: #337ab7;
+		}
+	</style>
+</head>
+<html>
+<body>
+	<div class="quiz-container">
+		<h1>Coding Quiz App</h1>
+		<form id="quiz-form">
+			<section class="question">
+				<h2>Question 1:</h2>
+				<p>What is the output of the following code?</p>
+				<pre>console.log(4 + 3)</pre>
+				<div class="answer-container">
+					<label class="answer" for="q1-a1">14</label>
+					<label class="answer" for="q1-a2">7</label>
+					<label class="answer" for="q1-a3">6</label>
+					<input type="radio" id="q1-a1" name="q1" value="A">
+					<input type="radio" id="q1-a2" name="q1" value="B">
+					<input type="radio" id="q1-a3" name="q1" value="C">
+				</div>
+			</section>
+			<section class="question">
+				<h2>Question 2:</h2>
+				<p>What is the output of the following code?</p>
+				<pre>console.log(5 * 3)</pre>
+				<div class="answer-container">
+					<label class="answer" for="q2-a1">15</label>
+					<label class="answer" for="q2-a2">20</label>
+					<label class="answer" for="q2-a3">25</label>
+					<input type="radio" id="q2-a1" name="q2" value="A">
+					<input type="radio" id="q2-a2" name="q2" value="B">
+					<input type="radio" id="q2-a3" name="q2" value="C">
+				</div>
+			</section>
+			<section class="question">
+				<h2>Question 3:</h2>
+				<p>What is the output of the following code?</p>
+				<pre>console.log(8 / 2)</pre>
+				<div class="answer-container">
+					<label class="answer" for="q3-a1">4</label>
+					<label class="answer" for="q3-a2">6</label>
+					<label class="answer" for="q3-a3">8</label>
+					<input type="radio" id="q3-a1" name="q3" value="A">
+					<input type="radio" id="q3-a2" name="q3" value="B">
+					<input type="radio" id="q3-a3" name="q3" value="C">
+				</div>
+			</section>
+			<section class="question">
+				<h2>Question 4:</h2>
+				<p>What is the output of the following code?</p>
+				<pre>console.log(9 % 5)</pre>
+				<div class="answer-container">
+					<label class="answer" for="q4-a1">4</label>
+					<label class="answer" for="q4-a2">5</label>
+					<label class="answer" for="q4-a3">9</label>
+					<input type="radio" id="q4-a1" name="q4" value="A">
+					<input type="radio" id="q4-a2" name="q4" value="B">
+					<input type="radio" id="q4-a3" name="q4" value="C">
+				</div>
+			</section>
+			<section class="question">
+				<h2>Question 5:</h2>
+				<p>What is the output of the following code?</p>
+				<pre>console.log("Hello " + "World!")</pre>
+				<div class="answer-container">
+					<label class="answer" for="q5-a1">Error</label>
+					<label class="answer" for="q5-a2">Null</label>
+					<label class="answer" for="q5-a3">Hello World!</label>
+					<input type="radio" id="q5-a1" name="q5" value="A">
+					<input type="radio" id="q5-a2" name="q5" value="B">
+					<input type="radio" id="q5-a3" name="q5" value="C">
+				</div>
+			</section>
+			<button id="submit-answers">Submit Answers</button>
+		</form>
+		
+		<div class="result-container show">
+			<h2>Results:</h2>
+			<p id="result-message"></p>
+		</div>
+		
+		<script>
+			const answers = [];
+			
+			document.querySelectorAll('input[name="q1"]').forEach((radio) => {
+				radio.addEventListener('change', () => {
+					answers.push(radio.value);
+				});
+			});
+			
+			document.querySelectorAll('input[name="q2"], input[name="q3"], input[name="q4"], input[name="q5"]').forEach((radio) => {
+				radio.addEventListener('change', () => {
+					answers.push(radio.value);
+				});
+			});
+			
+			document.getElementById('submit-answers').addEventListener('click', (e) => {
+				e.preventDefault();
+				
+				if (answers.length === 5) {
+					const resultMessage = document.getElementById('result-message');
+					
+					let correctAnswers = 0;
+					
+					for (let i = 1; i <= 5; i++) {
+						switch (answers[i - 1]) {
+							case 'A':
+								if ((i === 1 && answers[i - 1] === 'A') || (i === 2 && answers[i - 1] === 'A') || (i === 3 && answers[i - 1] === 'A') || (i === 4 && answers[i - 1] === 'C') || (i === 5 && answers[i - 1] === 'C')) {
+									correctAnswers++;
+								}
+								break;
+							case 'B':
+								if ((i === 2 && answers[i - 1] === 'A') || (i === 4 && answers[i - 1] === 'B')) {
+									correctAnswers++;
+								}
+								break;
+							case 'C':
+								if ((i === 3 && answers[i - 1] === 'A') || (i === 5 && answers[i - 1] === 'A')) {
+									correctAnswers++;
+								}
+								break;
+						}
+					}
+					
+					resultMessage.textContent = `You got ${correctAnswers} out of 5 questions correct.`;
+				} else {
+					alert('Please answer all questions before submitting.');
+				}
+			});
+		</script>
+	</div>
+</body>
+</html>

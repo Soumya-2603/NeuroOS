@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tic Tac Toe</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background-color: #f5f5f5;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .cell {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      font-weight: bold;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    
+    .cell:hover {
+      background-color: #ccc;
+    }
+    
+    .x {
+      transform: rotate(45deg);
+      color: #333;
+    }
+    
+    .o {
+      transform: rotate(-135deg);
+      color: #333;
+    }
+  </script>
+</head>
+<body>
+  <div class="game-board">
+    <div id="cell-1" class="cell">1</div>
+    <div id="cell-2" class="cell">2</div>
+    <div id="cell-3" class="cell">3</div>
+    <div id="cell-4" class="cell">4</div>
+    <div id="cell-5" class="cell">5</div>
+    <div id="cell-6" class="cell">6</div>
+    <div id="cell-7" class="cell">7</div>
+    <div id="cell-8" class="cell">8</div>
+    <div id="cell-9" class="cell">9</div>
+  </div>
+  
+  <script>
+    let currentPlayer = 'x';
+    let gameBoard = document.querySelectorAll('.cell');
+    let winner = null;
+    
+    gameBoard.forEach((cell) => {
+      cell.addEventListener('click', () => {
+        if (winner) return;
+        
+        let index = Array.prototype.indexOf.call(gameBoard, cell);
+        if (index % 3 === 0 && index > 0) index -= 3;
+        else if (index % 3 === 1) index -= 1;
+        else index -= 2;
+        
+        if (gameBoard[index].textContent !== '') return;
+        
+        gameBoard[index].textContent = currentPlayer;
+        
+        winner = checkWinner();
+        
+        if (!winner) {
+          currentPlayer = currentPlayer === 'x' ? 'o' : 'x';
+        } else {
+          setTimeout(() => {
+            alert(`Player ${currentPlayer} wins!`);
+          }, 200);
+        }
+      });
+    });
+    
+    function checkWinner() {
+      for (let i = 0; i < 3; i++) {
+        if (
+          gameBoard[i * 3].textContent === gameBoard[i * 3 + 1].textContent &&
+          gameBoard[i * 3].textContent === gameBoard[i * 3 + 2].textContent &&
+          gameBoard[i * 3].textContent
+        ) {
+          return gameBoard[i * 3].textContent;
+        }
+      }
+      
+      for (let i = 0; i < 3; i++) {
+        if (
+          gameBoard[i].textContent === gameBoard[i + 3].textContent &&
+          gameBoard[i].textContent === gameBoard[i + 6].textContent &&
+          gameBoard[i].textContent
+        ) {
+          return gameBoard[i].textContent;
+        }
+      }
+      
+      if (gameBoard[0].textContent === gameBoard[4].textContent && gameBoard[0].textContent === gameBoard[8].textContent) {
+        return gameBoard[0].textContent;
+      }
+      
+      if (gameBoard[2].textContent === gameBoard[4].textContent && gameBoard[2].textContent === gameBoard[6].textContent) {
+        return gameBoard[2].textContent;
+      }
+      
+      return null;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Calculator</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f0f0f0;
+		}
+		
+		#calculator-container {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 10px;
+			padding: 20px;
+			border-radius: 10px;
+			box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+		}
+		
+		#display {
+			background-color: #fff;
+			padding: 10px;
+			border-bottom-left-radius: 5px;
+			border-bottom-right-radius: 5px;
+			text-align: right;
+		}
+		
+		.keypad-grid {
+			grid-template-columns: repeat(4, 1fr);
+			gap: 5px;
+			margin-top: 20px;
+		}
+		
+		.keypad-grid > div {
+			display: grid;
+			grid-template-rows: 1fr;
+			padding: 10px;
+			border-radius: 5px;
+			background-color: #f0f0f0;
+			box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+		}
+		
+		.keypad-grid > div:hover {
+			background-color: #e0e0e0;
+			transform: scale(1.05);
+			border-radius: 10px;
+		}
+		
+		button[type="button"] {
+			background-color: #4CAF50;
+			color: #fff;
+			padding: 10px;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+			margin: 0 5px;
+		}
+		
+		button[type="button"]:hover {
+			background-color: #3e8e41;
+			transform: scale(1.05);
+		}
+	</style>
+</head>
+<body>
+	<div id="calculator-container">
+		<div id="display">0</div>
+		<div class="keypad-grid">
+			<div><button type="button" value="7">7</button></div>
+			<div><button type="button" value="8">8</button></div>
+			<div><button type="button" value="9">9</button></div>
+			<div><button type="button" value="/">/</button></div>
+			<div><button type="button" value="4">4</button></div>
+			<div><button type="button" value="5">5</button></div>
+			<div><button type="button" value="6">6</button></div>
+			<div><button type="button" value="*">*</button></div>
+			<div><button type="button" value="1">1</button></div>
+			<div><button type="button" value="2">2</button></div>
+			<div><button type="button" value="3">3</button></div>
+			<div><button type="button" value="-">-</button></div>
+			<div><button type="button" value="0">0</button></div>
+			<div><button type="button" value=".">. </button></div>
+			<div><button type="button" value="+">+</button></div>
+			<div><button type="button" value="C">C</button></div>
+			<div><button type="button" value("=")=</button></div>
+			<div><button type="button" value="/">/</button></div>
+		</div>
+	</div>
+	
+	<script>
+		let display = document.getElementById("display");
+		let buttons = document.querySelectorAll(".keypad-grid button[type='button']");
+		
+		buttons.forEach((button) => {
+			button.addEventListener("click", (e) => {
+				if (e.target.value === "=") {
+					display.value = eval(display.value).toString();
+				} else if (e.target.value === "C") {
+					display.value = "";
+				} else {
+					display.value += e.target.value;
+				}
+			});
+		});
+	</script>
+</body>
+</html>

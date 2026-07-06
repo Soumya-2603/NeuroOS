@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Profile Fetcher</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+        }
+        input[type="text"] {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .profile {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fetch Instagram Profile</h1>
+        <input type="text" id="usernameInput" placeholder="Enter Instagram username">
+        <button onclick="fetchProfile()">Get Profile</button>
+        <div class="profile" id="profile"></div>
+    </div>
+
+    <script>
+        async function fetchProfile() {
+            const username = document.getElementById('usernameInput').value;
+            const profileDiv = document.getElementById('profile');
+            profileDiv.innerHTML = '';
+
+            if (!username) {
+                alert('Please enter a valid Instagram username.');
+                return;
+            }
+
+            try {
+                const response = await fetch(`https://api.instagram.com/v1/users/by_username?username=${username}`);
+                if (!response.ok) {
+                    throw new Error('Failed to fetch user profile');
+                }
+                const data = await response.json();
+                if (data.meta.code !== 200) {
+                    throw new Error(data.meta.error_message);
+                }
+
+                const { username, full_name, profile_pic_url_hd } = data.data;
+                profileDiv.innerHTML = `
+                    <h2>${username}</h2>
+                    <img src="${profile_pic_url_hd}" alt="${full_name}">
+                    <p>${full_name}</p>
+                `;
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+            }
+        }
+    </script>
+</body>
+</html>

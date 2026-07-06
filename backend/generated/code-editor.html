@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Code Editor</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			margin: 0;
+			padding: 0;
+		}
+		
+		#editor-container {
+			width: 800px;
+			height: 600px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+			margin: 40px auto;
+			padding: 20px;
+		}
+		
+		#editor-container .code-editor {
+			width: 100%;
+			height: 550px;
+			border: none;
+			font-size: 16px;
+			font-family: Consolas, Monaco, monospace;
+			margin-top: 10px;
+			padding: 10px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+		}
+		
+		#editor-container .code-editor ::selection {
+			background-color: #f5f5f5;
+			color: #333;
+			text-shadow: none;
+		}
+		
+		#editor-container .code-editor pre {
+			margin-top: 10px;
+			padding: 10px;
+			border-radius: 5px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+			background-color: #f9f9f9;
+		}
+		
+		#editor-container .code-editor pre code {
+			font-size: 16px;
+			font-family: Consolas, Monaco, monospace;
+			margin-top: 10px;
+			padding: 10px;
+			border-radius: 5px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+		}
+		
+		#editor-container .code-editor pre code::selection {
+			background-color: #f5f5f5;
+			color: #333;
+			text-shadow: none;
+		}
+		
+		#editor-container .syntax-highlighting {
+			margin-top: 10px;
+			padding: 10px;
+			border-radius: 5px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+			background-color: #f9f9f9;
+		}
+		
+		#editor-container .syntax-highlighting code {
+			font-size: 16px;
+			font-family: Consolas, Monaco, monospace;
+			margin-top: 10px;
+			padding: 10px;
+			border-radius: 5px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+		}
+		
+		#editor-container .syntax-highlighting code::selection {
+			background-color: #f5f5f5;
+			color: #333;
+			text-shadow: none;
+		}
+	</style>
+</head>
+<body>
+	<div id="editor-container">
+		<textarea id="code" class="code-editor"></textarea>
+		<pre id="highlighted-code" class="syntax-highlighting"></pre>
+	</div>
+	
+	<script>
+		const codeEditor = document.getElementById('code');
+		const highlightedCode = document.getElementById('highlighted-code');
+		
+		codeEditor.oninput = () => {
+			highlightedCode.innerText = codeEditor.value;
+		};
+		
+	 Prism.highlightElement(highlightedCode, Prism.languages.javascript);
+	</script>
+</body>
+</html>

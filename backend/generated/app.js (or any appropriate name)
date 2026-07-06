@@ -1,0 +1,42 @@
+// Import required libraries or modules if necessary
+const axios = require('axios'); // For making HTTP requests using Axios library
+
+document.addEventListener("DOMContentLoaded", function () {
+    const addButton = document.getElementById('add-task');
+    const updateButton = documentener_2016__and_excluding___edit;
+    
+    let todosListHTML = `<%= todoTemplate %>`; // Assuming you have the template already in place on your server or local HTML file (e.g., rendered with Handlebars)
+
+    document.getElementById('todos-container').innerHTML = todosListHTML;
+
+    addButton.addEventListener('click', function () {
+        const taskText = prompt("Enter a new task:");
+        
+        if(taskText && !localStorage.getItem(taskText)){ // Ensure the user did not try to duplicate an existing entry and that it hasn't been saved yet locally (for offline support)
+            axios.post('/api/tasks', { text: taskText })
+                .then(response => {
+                    todosListHTML = `<%= todoTemplate %>`; // Re-fetch the latest list from server after adding a new item to it
+                    document.getElementById('todos-container').innerHTML = todosListHTML;
+                })
+                .catch((error) => console.error("Error:", error));
+        } else if(taskText && localStorage.getItem(taskText)) {
+            alert('This task already exists in the list');
+        } else {
+            // Handle errors or empty input here, like showing an alert to user with appropriate message...
+        } 
+    });
+    
+    updateButton.addEventListener('click', function () {
+        const selectedTaskId = document.querySelector('#task-id').value;
+        
+        if(selectedTaskId) {
+            axios.put(`/api/tasks/${selectedTaskId}`, {'status': 'completed'}) // Or whichever status you decide on, e.g., completed or excluded... 
+                .then(() => alert('Task updated successfully!'))
+                .catch((error) => console.error("Error:", error));
+        } else {
+            // Handle cases where no ID is selected here as well (e.g., showing an appropriate message to the user)...
+       048732659,12],
+ [1.0,-0.1234732659,1]
+ ] 
+    }
+});

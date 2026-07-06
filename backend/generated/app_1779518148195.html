@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>About Me</title>
+	<style>
+		body {
+			margin: 0;
+			font-family: Arial, sans-serif;
+			background-color: #f5f5f5;
+		}
+		
+		.container {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 20px;
+			border-radius: 10px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+			background-color: #fff;
+		}
+		
+		.header {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			margin-bottom: 20px;
+		}
+		
+		.header img {
+			width: 100px;
+			border-radius: 50%;
+			margin-right: 10px;
+		}
+		
+		.info {
+			margin-top: 20px;
+		}
+		
+		ul {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+		}
+		
+		li {
+			margin-bottom: 10px;
+		}
+		
+		li::before {
+			content: "\f0ab";
+			font-family: 'Font Awesome 5 Free';
+			margin-right: 5px;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="header">
+			<img src="profile-picture.jpg" alt="Profile Picture">
+			<h1>About Me</h1>
+		</div>
+		<div class="info">
+			<p>Hello, I'm [Your Name], a passionate frontend engineer and UI/UX expert with [Number] years of experience.</p>
+			<ul>
+				<li>Expertise in HTML, CSS, JavaScript, and design principles.</li>
+				<li>Proficient in creating responsive, mobile-friendly, and accessible web applications.</li>
+				<li>Adept at collaborating with cross-functional teams to deliver high-quality products.</li>
+				<li>Prior experience working on [Previous Projects or Companies].</li>
+			</ul>
+			<p>When I'm not coding, you can find me [Hobby or Interest].</p>
+		</div>
+	</div>
+	
+	<script>
+		alert('Welcome to my about page!');
+	</script>
+</body>
+</html>

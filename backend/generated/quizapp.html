@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Coding Quiz App</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f0f0f0;
+		}
+		
+		.container {
+			max-width: 600px;
+			margin: 40px auto;
+			padding: 20px;
+			border: 1px solid #ddd;
+			border-radius: 10px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+		}
+		
+		.question {
+			margin-bottom: 20px;
+		}
+		
+		.answer {
+			padding: 10px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			background-color: #f7f7f7;
+			cursor: pointer;
+		}
+		
+		.answer:hover {
+			background-color: #ffe6e6;
+		}
+		
+		.result {
+			margin-top: 20px;
+			font-weight: bold;
+			color: #333;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Coding Quiz App</h1>
+		<form id="quiz-form">
+			<div class="question">What is the output of the following code snippet?
+				<pre>console.log(typeof "hello");</pre>
+			</div>
+			<label class="answer" for="q1-1">String</label><br>
+			<input type="radio" id="q1-1" name="question1">
+			<label class="answer" for="q1-2">Number</label><br>
+			<input type="radio" id="q1-2" name="question1">
+			<label class="answer" for="q1-3">Boolean</label><br>
+			<input type="radio" id="q1-3" name="question1">
+			<br><br>
+			<div class="question">What is the purpose of the `this` keyword in JavaScript?
+				<pre>this.name;</pre>
+			</div>
+			<label class="answer" for="q2-1">To access a property of an object</label><br>
+			<input type="radio" id="q2-1" name="question2">
+			<label class="answer" for="q2-2">To create a new scope</label><br>
+			<input type="radio" id="q2-2" name="question2">
+			<label class="answer" for="q2-3">To refer to the current object</label><br>
+			<input type="radio" id="q2-3" name="question2">
+			<br><br>
+			<div class="question">What is the difference between `let` and `const` in JavaScript?
+				<pre>let x = 10;</pre>
+			</div>
+			<label class="answer" for="q3-1">Let declares a block-scoped variable, while const declares an immutable global variable.</label><br>
+			<input type="radio" id="q3-1" name="question3">
+			<label class="answer" for="q3-2">Let and const are used to declare variables in JavaScript</label><br>
+			<input type="radio" id="q3-2" name="question3">
+			<br><br>
+			<div class="question">What is the output of the following code snippet?
+				<pre>console.log(Object.keys({ a: 1, b: 2 }));</pre>
+			</div>
+			<label class="answer" for="q4-1">[“a”, “b”]</label><br>
+			<input type="radio" id="q4-1" name="question4">
+			<br><br>
+			<div class="question">What is the purpose of the `JSON.stringify()` method in JavaScript?
+				<pre>JSON.stringify({ a: 1, b: 2 });</pre>
+			</div>
+			<label class="answer" for="q5-1">To convert a JSON object to a string</label><br>
+			<input type="radio" id="q5-1" name="question5">
+			<br><br>
+			<button id="submit-button">Submit Quiz</button>
+		</form>
+		
+		<div id="result"></div>
+	</div>
+	
+	<script>
+		const quizQuestions = [
+			{
+				question: "What is the output of the following code snippet?",
+				code: "console.log(typeof \"hello\");",
+				answers: ["String", "Number", "Boolean"],
+				correctAnswerIndex: 0
+			},
+			{
+				question: "What is the purpose of the `this` keyword in JavaScript?",
+				code: "this.name;",
+				answers: ["To access a property of an object", "To create a new scope", "To refer to the current object"],
+				correctAnswerIndex: 2
+			},
+			{
+				question: "What is the difference between `let` and `const` in JavaScript?",
+				code: "let x = 10;",
+				answers: ["Let declares a block-scoped variable, while const declares an immutable global variable.", "Let and const are used to declare variables in JavaScript"],
+				correctAnswerIndex: 0
+			},
+			{
+				question: "What is the output of the following code snippet?",
+				code: "console.log(Object.keys({ a: 1, b: 2 }));",
+				answers: ["[“a”, “b”]"],
+				correctAnswerIndex: 0
+			},
+			{
+				question: "What is the purpose of the `JSON.stringify()` method in JavaScript?",
+				code: "JSON.stringify({ a: 1, b: 2 });",
+				answers: ["To convert a JSON object to a string"],
+				correctAnswerIndex: 0
+			}
+		];
+		
+		let currentQuestion = 0;
+		let score = 0;
+		
+		document.getElementById("submit-button").addEventListener("click", submitQuiz);
+		
+		function submitQuiz() {
+			const answers = [];
+			for (let i = 1; i <= quizQuestions.length; i++) {
+				answers.push(document.querySelector(`input[name=question${i}]:checked`).id.replace("q", ""));
+			}
+			for (let i = 0; i < quizQuestions.length; i++) {
+				if (answers[i] === quizQuestions[i].correctAnswerIndex.toString()) {
+					score++;
+				}
+			}
+			const resultHTML = `You scored ${score} out of ${quizQuestions.length}.`;
+			document.getElementById("result").innerHTML = resultHTML;
+		}
+	</script>
+</body>
+</html>

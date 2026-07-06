@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Speed Test</title>
+  <style>
+    /* Global Styles */
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    
+    /* Main Container */
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Typing Area */
+    .typing-area {
+      padding: 10px;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      font-size: 18px;
+      resize: vertical;
+      overflow-y: auto;
+    }
+    
+    /* Submit Button */
+    .submit-button {
+      background-color: #4CAF50;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    .submit-button:hover {
+      background-color: #3e8e41;
+    }
+    
+    /* Result Container */
+    .result-container {
+      display: none;
+    }
+    
+    .result-container.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Typing Speed Test</h1>
+    <p>Test your typing speed and accuracy!</p>
+    <form>
+      <textarea class="typing-area" id="typing-area" placeholder="Start typing..."></textarea>
+      <button class="submit-button" id="submit-button">Submit</button>
+    </form>
+    
+    <div class="result-container show">
+      <h2>Your Results:</h2>
+      <p id="words-per-minute"></p>
+      <p id="accuracy"></p>
+    </div>
+    
+    <script>
+      const typingArea = document.getElementById('typing-area');
+      const submitButton = document.getElementById('submit-button');
+      let text = 'The quick brown fox jumps over the lazy dog. The five boxing wizards jump quickly.';
+      let timer;
+      let started = false;
+      let wpm = 0;
+      let accuracy = 0;
+      
+      function startTimer() {
+        timer = setInterval(() => {
+          const currentTime = new Date().getTime();
+          wpm = Math.round((typingArea.value.length / (currentTime - started) * 60));
+          document.getElementById('words-per-minute').innerText = `Words per minute: ${wpm}`;
+          accuracy = (typingArea.value.match(/[^a-zA-Z]/g) || []).length;
+          document.getElementById('accuracy').innerText = `Accuracy: ${Math.round((1 - (accuracy / typingArea.value.length)) * 100)}%`;
+        }, 1000);
+      }
+      
+      function stopTimer() {
+        clearInterval(timer);
+      }
+      
+      submitButton.addEventListener('click', () => {
+        started = new Date().getTime();
+        startTimer();
+      });
+      
+      document.addEventListener('input', () => {
+        if (started) {
+          stopTimer();
+        }
+      });
+    </script>
+  </div>
+</body>
+</html>

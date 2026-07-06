@@ -1,0 +1,120 @@
+WEATHER_APP: app.html
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Weather Forecast App</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			margin: 0;
+			padding: 0;
+		}
+		
+		.weather-app {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			min-height: 100vh;
+			background-color: #f7f7f7;
+			border-radius: 10px;
+			box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+		}
+		
+		.weather-card {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			background-color: #fff;
+			border-radius: 10px;
+			padding: 20px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		}
+		
+		.search-input {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			background-color: #fff;
+			border-radius: 10px;
+			padding: 10px;
+			margin-bottom: 20px;
+		}
+		
+		.search-input input[type="search"] {
+			font-size: 16px;
+			width: 100%;
+			padding: 10px;
+			border: none;
+			border-radius: 10px;
+			background-color: #fff;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		}
+		
+		.search-input button[type="submit"] {
+			font-size: 16px;
+			padding: 10px 20px;
+			background-color: #3498db;
+			color: #fff;
+			border: none;
+			border-radius: 10px;
+			cursor: pointer;
+		}
+		
+		.search-input button[type="submit"]:hover {
+			background-color: #2ecc71;
+		}
+		
+		.weather-data {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			margin-top: 20px;
+		}
+		
+		.weather-data h2 {
+			font-size: 24px;
+			margin-bottom: 10px;
+		}
+		
+		.weather-data p {
+			font-size: 16px;
+			color: #666;
+			margin-bottom: 20px;
+		}
+		
+		.gradient {
+			height: 50px;
+			width: 100%;
+			background-image: linear-gradient(to right, #3498db, #2ecc71);
+			border-radius: 10px;
+			margin-top: 20px;
+		}
+	</style>
+</head>
+<body>
+	<div class="weather-app">
+		<form class="search-input" action="#">
+			<input type="search" placeholder="Search for a location...">
+			<button type="submit">Search</button>
+		</form>
+		<div class="weather-card">
+			<h2>Sunny Skies</h2>
+			<p>Today: 72°F, Sunny</p>
+			<p>Tomorrow: 70°F, Partly Cloudy</p>
+		</div>
+		<div class="gradient"></div>
+	</div>
+	
+	<script>
+		const searchInput = document.querySelector('.search-input');
+		searchInput.addEventListener('submit', (e) => {
+			e.preventDefault();
+			alert('You searched for: ' + searchInput.querySelector('input[type="search"]').value);
+		});
+	</script>
+</body>
+</html>
+```

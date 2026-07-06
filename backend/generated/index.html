@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Calculator</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f0f0f0;
+		}
+		
+		.calculator {
+			width: 250px;
+			margin: 40px auto;
+			padding: 20px;
+			border: 1px solid #ccc;
+			border-radius: 10px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		}
+		
+		.calculator-header {
+			background-color: #333;
+			color: #fff;
+			padding: 10px;
+			text-align: center;
+			border-bottom: 1px solid #ccc;
+		}
+		
+		.button-grid {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 5px;
+		}
+		
+		.button {
+			background-color: #4CAF50;
+			color: #fff;
+			padding: 10px;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+		}
+		
+		.button:hover {
+			background-color: #3e8e41;
+		}
+		
+		.result-display {
+			font-size: 24px;
+			font-weight: bold;
+			text-align: right;
+			padding: 10px;
+			border-top: 1px solid #ccc;
+		}
+	</style>
+<body>
+	<div class="calculator">
+		<header class="calculator-header">Calculator</header>
+		<div class="result-display">0</div>
+		<div class="button-grid">
+			<button class="button" id="7">7</button>
+			<button class="button" id="8">8</button>
+			<button class="button" id="9">9</button>
+			<button class="button" id="+"/">/</button>
+			<button class="button" id="4">4</button>
+			<button class="button" id="5">5</button>
+			<button class="button" id="6">6</button>
+			<button class="button" id="*">*</button>
+			<button class="button" id="1">1</button>
+			<button class="button" id="2">2</button>
+			<button class="button" id="3">3</button>
+			<button class="button" id="-">-</button>
+			<button class="button" id="0">0</button>
+			<button class="button" id=".">.</button>
+			<button class="button" id="+">+</button>
+			<button class="button" id="=">=</button>
+			<button class="button" id="CE">CE</button>
+			<button class="button" id="C">C</button>
+		</div>
+	</div>
+	
+	<script>
+		let resultDisplay = document.querySelector('.result-display');
+		let buttons = document.querySelectorAll('.button');
+		
+		buttons.forEach((button) => {
+			button.addEventListener('click', (e) => {
+				if (e.target.id === 'CE') {
+					resultDisplay.textContent = '0';
+				} else if (e.target.id === 'C') {
+					resultDisplay.textContent = '';
+				} else {
+					let currentValue = resultDisplay.textContent;
+					let value = e.target.id;
+					
+					if (value === '+' || value === '-' || value === '*' || value === '/') {
+						resultDisplay.textContent += value;
+					} else if (value === '=') {
+						try {
+							resultDisplay.textContent = eval(currentValue);
+						} catch (error) {
+							resultDisplay.textContent = 'Error';
+						}
+					} else {
+						resultDisplay.textContent += value;
+					}
+				}
+			});
+		});
+	</script>
+</body>
+</html>

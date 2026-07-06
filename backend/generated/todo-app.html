@@ -1,0 +1,117 @@
+FILENAME: todo-app.html
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Todo App</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			margin: 0;
+			padding: 0;
+			background-color: #f2f2f2;
+		}
+		
+		#container {
+			width: 80%;
+			margin: 40px auto;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			border-radius: 10px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		}
+		
+		.todo-list {
+			list-style: none;
+			margin: 20px 0;
+			padding: 0;
+		}
+		
+		.todo-list li {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			border-bottom: 1px solid #ccc;
+			padding: 10px;
+		}
+		
+		.todo-list li:hover {
+			background-color: #f2f2f2;
+		}
+		
+		.todo-list li.completed {
+			text-decoration: line-through;
+			color: #666;
+		}
+		
+		.add-task-btn {
+			background-color: #4CAF50;
+			border: none;
+			padding: 10px 20px;
+			font-size: 16px;
+			cursor: pointer;
+			border-radius: 5px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		}
+		
+		.add-task-btn:hover {
+			background-color: #3e8e41;
+		}
+	</style>
+</head>
+<body>
+	<div id="container">
+		<h1>Todo App</h1>
+		<form>
+			<input type="text" id="task-input" placeholder="Add new task...">
+			<button id="add-task-btn" class="add-task-btn">Add Task</button>
+		</form>
+		<ul id="todo-list" class="todo-list"></ul>
+	</div>
+	
+	<script>
+		const todoList = document.getElementById('todo-list');
+		let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+		
+		function addTask(task) {
+			tasks.push({ task, completed: false });
+			localStorage.setItem('tasks', JSON.stringify(tasks));
+			renderTasks();
+		}
+		
+		function renderTasks() {
+			todoList.innerHTML = '';
+			tasks.forEach((task, index) => {
+				const li = document.createElement('li');
+				if (task.completed) {
+				-li.className = 'todo-list completed';
+				}
+				const taskText = document.createTextNode(task.task);
+				const deleteBtn = document.createElement('button');
+				deleteBtn.textContent = 'Delete';
+				deleteBtn.onclick = () => {
+					tasks.splice(index, 1);
+					localStorage.setItem('tasks', JSON.stringify(tasks));
+					renderTasks();
+				};
+				li.appendChild(taskText);
+				li.appendChild(deleteBtn);
+				todoList.appendChild(li);
+			});
+		}
+		
+		document.getElementById('add-task-btn').addEventListener('click', () => {
+			const taskInput = document.getElementById('task-input');
+			if (taskInput.value) {
+				addTask(taskInput.value);
+				taskInput.value = '';
+			}
+		});
+		
+		renderTasks();
+	</script>
+</body>
+</html>
+```

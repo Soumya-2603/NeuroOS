@@ -1,0 +1,102 @@
+FILENAME: typing-speed-test.html
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Typing Speed Test</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f5f5f5;
+		}
+		
+		.container {
+			max-width: 800px;
+			margin: 40px auto;
+			padding: 20px;
+			border: 1px solid #ddd;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+			border-radius: 10px;
+			background-color: #fff;
+		}
+		
+		.input-container {
+			margin-bottom: 20px;
+		}
+		
+		.input-field {
+			width: calc(100% - 40px);
+			padding: 10px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			font-size: 18px;
+			outline: none;
+			background-color: #f9f9f9;
+		}
+		
+		.start-button {
+			background-color: #4CAF50;
+			color: #fff;
+			padding: 10px 20px;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+		}
+		
+		.start-button:hover {
+			background-color: #3e8e41;
+		}
+		
+		.result-container {
+			margin-top: 30px;
+		}
+		
+		.speed-text {
+			font-size: 24px;
+			font-weight: bold;
+			color: #4CAF50;
+		}
+		
+		.wpm-text {
+			font-size: 18px;
+			color: #666;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h2>Typing Speed Test</h2>
+		<p>Start typing to begin the test!</p>
+		<div class="input-container">
+			<input type="text" id="typing-input" placeholder="Type here..." class="input-field">
+			<button id="start-button" class="start-button">Start Typing!</button>
+		</div>
+		
+		<div class="result-container">
+			<p id="speed-text" class="speed-text"></p>
+			<p id="wpm-text" class="wpm-text"></p>
+		</div>
+	</div>
+	
+	<script>
+		const inputField = document.getElementById('typing-input');
+		let startTime, endTime;
+		let wpm, speed;
+		
+		document.getElementById('start-button').addEventListener('click', () => {
+			startTime = new Date().getTime();
+			inputField.addEventListener('input', (e) => {
+				endTime = new Date().getTime();
+				const typedText = e.target.value;
+				const timeTaken = endTime - startTime;
+				wpm = (typedText.length / 5) * 60;
+				speed = (timeTaken / 1000).toFixed(2);
+				document.getElementById('speed-text').innerText = `Your speed is ${speed} seconds`;
+				document.getElementById('wpm-text').innerText = `Your WPM is ${wpm}`;
+			});
+		});
+	</script>
+</body>
+</html>
+```
